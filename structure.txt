@@ -1,0 +1,24 @@
+ChickenRoadFarm/
+├── assets/                    # Изображения (иконки кур, яиц, корма, монет)
+│   ├── chickens/
+│   ├── resources/
+│   └── ui/
+├── context/                   # Контексты
+│   ├── GameContext.js
+│   └── TaskContext.js
+├── screens/                   # Экраны
+│   ├── HomeScreen.js
+│   ├── BuyChickensScreen.js
+│   ├── SellEggsScreen.js
+│   ├── BuyFeedScreen.js
+│   ├── TasksScreen.js
+│   └── SettingsScreen.js
+├── components/                # Компоненты
+│   ├── Header.js
+│   ├── ChickenCard.js
+│   ├── ResourceCard.js
+│   ├── TaskCard.js
+│   └── MarketPrice.js
+├── navigation/                # Навигация
+│   └── AppNavigator.js
+└── App.js                     # Главный файл приложения
