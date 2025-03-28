@@ -1,6 +1,6 @@
 
-import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, ImageBackground } from 'react-native';
+import React, { useEffect } from 'react';
+import { AppState, View, Text, TouchableOpacity, StyleSheet, ScrollView, ImageBackground } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFont } from '../context/FontContext';
 import { useGame } from '../context/GameProvider';
@@ -9,6 +9,7 @@ import ResourceCard from '../components/ResourceCard';
 import ChickenCard from '../components/ChickenCard';
 import MarketPrice from '../components/MarketPrice';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 
 const HomeScreen = () => {
   const fonts = useFont();
@@ -24,11 +25,23 @@ const HomeScreen = () => {
     getLevelUpRequirement,
   } = useGame();
 
+    const getPermission = async () => {
+      if (AppState.currentState === "active") {
+        await requestTrackingPermissionsAsync();
+      } else {
+        setTimeout(() => getPermission(), 100);
+      }
+    };
+
   const levelUpRequirement = getLevelUpRequirement(farmLevel);
   const progressPercentage = Math.min(
     (totalEggsCollected / levelUpRequirement) * 100,
     100
   );
+
+  useEffect(() => {
+    getPermission();
+  }, []);
 
   return (
     <ImageBackground source={require('../../assets/bg.png')} style={{flex: 1, }}>

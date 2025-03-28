@@ -13,7 +13,6 @@ import HomeScreen from "./src/screens/HomeScreen";
 import SettingsScreen from "./src/screens/SettingsScreen";
 import TasksScreen from "./src/screens/TasksScreen";
 import MarketScreen from "./src/screens/MarketScreen";
-import { requestTrackingPermissionsAsync } from "expo-tracking-transparency";
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -59,17 +58,6 @@ const TabNavigator = () => {
 };
 
 export default function App() {
-  const getPermission = async () => {
-    if (AppState.currentState === "active") {
-      await requestTrackingPermissionsAsync();
-    } else {
-      setTimeout(() => getPermission(), 100);
-    }
-  };
-
-  useEffect(() => {
-    getPermission();
-  }, []);
 
   return (
     <SoundProvider>
