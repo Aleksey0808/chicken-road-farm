@@ -14,7 +14,7 @@ workflows:
         APP_STORE_APPLE_ID: "minhchanhp63@gmail.com"
         APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgmBjTP54hemVY7GUCtM00rUP4tvJzRYx2FiZFD0cniDegCgYIKoZIzj0DAQehRANCAAQpwyjrH3sQNeZAEsxEl6PrI9qg6YbPcllXFVZBRax/64OmkXCXVQV3dMdGIeH+qk7UeOS5lGFLHUnP6W6+EE/s"
         APP_STORE_CONNECT_API_KEY_ID: "3PXVC3N2U4"
-        BUNDLE_ID: "com.balloon.dreams.fgfdgdsfgd"
+        BUNDLE_ID: "com.chickr.farm.farmach"
         XCODE_WORKSPACE: "ChickenFarmNew.xcworkspace"
         XCODE_SCHEME: "ChickenFarmNew"
       xcode: latest
@@ -48,10 +48,10 @@ workflows:
         script: |
           cd $CM_BUILD_DIR/ios
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all 4
+          agvtool new-version -all 1
       - name: Build ipa for distribution
         script: |
-          xcode-project build-ipa 4
+          xcode-project build-ipa \
             --workspace "$CM_BUILD_DIR/ios/$XCODE_WORKSPACE" \
             --scheme "$XCODE_SCHEME"
           2>&1 | tee /tmp/xcodebuild_logs/build.log \
@@ -87,7 +87,7 @@ workflows:
       groups:
         - google_play
       vars:
-        PACKAGE_NAME: "com.balloon.dreams.fgfdgdsfgd"
+        PACKAGE_NAME: "com.chickr.farm.farmach"
     scripts:
       - name: Set Android SDK location
         script: | 
