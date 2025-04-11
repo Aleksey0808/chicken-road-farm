@@ -48,10 +48,10 @@ workflows:
         script: |
           cd $CM_BUILD_DIR/ios
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all 1
+          agvtool new-version -all 4
       - name: Build ipa for distribution
         script: |
-          xcode-project build-ipa \
+          xcode-project build-ipa 4
             --workspace "$CM_BUILD_DIR/ios/$XCODE_WORKSPACE" \
             --scheme "$XCODE_SCHEME"
           2>&1 | tee /tmp/xcodebuild_logs/build.log \
