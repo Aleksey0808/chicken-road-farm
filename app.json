@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Chicken Farm",
-    "slug": "chickenfarm",
+    "slug": "chickenfarmnew",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/logoIos.png",
@@ -31,9 +31,9 @@
           }
         ]
       },
-      "bundleIdentifier": "com.chicken.farm.farmachiksvcxd",
+      "bundleIdentifier": "com.chickr.farm.farmach",
       "associatedDomains": [
-        "chickenfarm.onelink.me"
+        "chickenfarmnew.onelink.me"
       ]
     },
     "android": {
@@ -41,7 +41,7 @@
         "foregroundImage": "./assets/logoIos.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.chicken.farm.farmachiksvcxd",
+      "package": "com.chickr.farm.farmach",
       "permissions": [
         "com.google.android.gms.permission.AD_ID"
       ]
@@ -80,17 +80,17 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "03abc20a-1132-45f3-aa5d-7bf21c9d0e82",
+        "projectId": "",
         "build": {
           "experimental": {
             "ios": {
               "appExtensions": [
                 {
                   "targetName": "OneSignalNotificationServiceExtension",
-                  "bundleIdentifier": "com.chicken.farm.farmachiksvcxd.OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.chickr.farm.farmach.OneSignalNotificationServiceExtension",
                   "entitlements": {
                     "com.apple.security.application-groups": [
-                      "group.com.chicken.farm.farmachiksvcxd.onesignal"
+                      "group.com.chickr.farm.farmach.onesignal"
                     ]
                   }
                 }
@@ -103,9 +103,9 @@
     "runtimeVersion": "1.0.0",
     "updates": {
       "requestHeaders": {
-        "expo-channel-name": "chickenfarm"
+        "expo-channel-name": "chickenfarmnew"
       },
-      "url": "https://u.expo.dev/03abc20a-1132-45f3-aa5d-7bf21c9d0e82"
+      "url": ""
     }
   }
 }

@@ -5,18 +5,18 @@ workflows:
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations: 
-      app_store_connect: ChickenFarm  
+      app_store_connect: ChickenFarmNew  
     environment: 
       ios_signing:
         distribution_type: app_store
-        bundle_identifier: com.chicken.farm.farmachiksvcxd
+        bundle_identifier: com.chickr.farm.farmach
       vars:
         APP_STORE_APPLE_ID: "minhchanhp63@gmail.com"
-        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQg/lAk/MWhoKm/oA/2CI3wtzoXSpJMcYceul0+uL4X2SegCgYIKoZIzj0DAQehRANCAAQz4++FfncMOejTEddgp1TViwhekioN7ZX3VFI6+TCcffLfnWEE5AjFqgRuQ+jJcZHDz5qb8zuPxTz4sJ5KkeuO"
-        APP_STORE_CONNECT_API_KEY_ID: "Y53X7GA4BQ"
+        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgmBjTP54hemVY7GUCtM00rUP4tvJzRYx2FiZFD0cniDegCgYIKoZIzj0DAQehRANCAAQpwyjrH3sQNeZAEsxEl6PrI9qg6YbPcllXFVZBRax/64OmkXCXVQV3dMdGIeH+qk7UeOS5lGFLHUnP6W6+EE/s"
+        APP_STORE_CONNECT_API_KEY_ID: "3PXVC3N2U4"
         BUNDLE_ID: "com.balloon.dreams.fgfdgdsfgd"
-        XCODE_WORKSPACE: "ChickenFarm.xcworkspace"
-        XCODE_SCHEME: "ChickenFarm"
+        XCODE_WORKSPACE: "ChickenFarmNew.xcworkspace"
+        XCODE_SCHEME: "ChickenFarmNew"
       xcode: latest
       cocoapods: default
     scripts:
@@ -29,10 +29,10 @@ workflows:
       - name: Copy entitlements files
         script: |
           echo "Copying entitlements files..."
-          cp ChickenFarm.entitlements ios/ChickenFarm/ChickenFarm.entitlements
+          cp ChickenFarmNew.entitlements ios/ChickenFarmNew/ChickenFarmNew.entitlements
           cp OneSignalNotificationServiceExtension.entitlements ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
           echo "Copied entitlements files:"
-          ls -l ios/ChickenFarm/ChickenFarm.entitlements
+          ls -l ios/ChickenFarmNew/ChickenFarmNew.entitlements
           ls -l ios/OneSignalNotificationServiceExtension/OneSignalNotificationServiceExtension.entitlements
       - name: Set Info.plist values
         script: |
@@ -48,7 +48,7 @@ workflows:
         script: |
           cd $CM_BUILD_DIR/ios
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all 3
+          agvtool new-version -all 1
       - name: Build ipa for distribution
         script: |
           xcode-project build-ipa \
@@ -83,7 +83,7 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       android_signing:
-        - ChickenFarm
+        - ChickenFarmNew
       groups:
         - google_play
       vars:
